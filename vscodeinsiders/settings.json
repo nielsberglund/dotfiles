@@ -48,5 +48,32 @@
     "workbench.layoutControl.enabled": false,
     "window.newWindowProfile": "Default",
     "git.openRepositoryInParentFolders": "never",
-    "database-client.autoSync": true
+    "database-client.autoSync": true,
+    "mssql.connectionGroups": [
+        {
+            "name": "ROOT",
+            "id": "05F265BA-9A16-4BD2-8786-F865C9B52724"
+        }
+    ],
+    "mssql.connections": [
+        {
+            "authenticationType": "SqlLogin",
+            "connectTimeout": 30,
+            "applicationName": "vscode-mssql",
+            "applicationIntent": "ReadWrite",
+            "server": "localhost",
+            "database": "",
+            "user": "sa",
+            "password": "",
+            "commandTimeout": 30,
+            "encrypt": "Optional",
+            "profileName": "sql-local",
+            "trustServerCertificate": true,
+            "savePassword": true,
+            "groupId": "05F265BA-9A16-4BD2-8786-F865C9B52724",
+            "id": "34ED80C3-6776-4FBD-986B-ACE35C417DD6",
+            "containerName": "sqlserver"
+        }
+    ],
+    "github.copilot.nextEditSuggestions.enabled": true
 }
