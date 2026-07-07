@@ -11,6 +11,7 @@ brew "git"
 brew "hugo"
 brew "mas"
 brew "node"
+brew "python@3.14"
 # brew "openjdk"
 # brew "maven"
 brew "pandoc"
@@ -31,6 +32,7 @@ cask "git-credential-manager"
 cask "google-chrome"
 cask "grammarly-desktop"
 cask "iterm2"
+cask "iina"
 cask "microsoft-auto-update"
 cask "microsoft-edge"
 cask "microsoft-excel"
@@ -47,3 +49,4 @@ cask "vlc"
 mas "OneDrive", id: 823766827
 mas "DemoPro", id: 1384206666
 mas "New File Menu Lite", id: 1066302071
+mas "Folders File Manager", id: 1593644229
