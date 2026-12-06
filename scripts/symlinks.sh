@@ -34,7 +34,7 @@ EOF
 # history), only the listed keys are saved and restored; the rest is left alone.
 dotfile_pref_keys() {
   cat <<EOF
-rex/com.superlogical.rex.plist|com.superlogical.rex|Workspace.sidebarPosition Workspace.sidebarCollapsed Workspace.tabStyle Workspace.tabBarEdge
+rex/com.superlogical.rex.plist|com.superlogical.rex|Workspace.sidebarPosition Workspace.sidebarCollapsed Workspace.tabStyle Workspace.tabBarEdge Workspace.lightThemeID Workspace.darkThemeID
 EOF
 }
 

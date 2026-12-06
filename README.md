@@ -102,7 +102,7 @@ Each folder in `vscode/profiles/` holds the `settings.json` for the VS Code prof
 
 After editing it, choose **Reload Config** in Rex.
 
-Rex keeps its layout (sidebar on the left, vertical tabs) in its app preferences, `com.superlogical.rex`, not in `init.lua`. That domain is mostly window positions, session state and the server list, so only the keys listed in `dotfile_pref_keys` in `scripts/symlinks.sh` are kept, in `rex/com.superlogical.rex.plist`. `backup.sh` saves them and the symlink step merges them back. To track another Rex setting, add its key to that list.
+Rex keeps its layout (sidebar on the left, vertical tabs) and its light and dark themes in its app preferences, `com.superlogical.rex`, not in `init.lua`. That domain is mostly window positions, session state and the server list, so only the keys listed in `dotfile_pref_keys` in `scripts/symlinks.sh` are kept, in `rex/com.superlogical.rex.plist`. `backup.sh` saves them and the symlink step merges them back. To track another Rex setting, add its key to that list.
 
 ## Manual Installs/Settings
 
