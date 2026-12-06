@@ -4,6 +4,7 @@
 # tap "homebrew/services"
 tap "isen-ng/dotnet-sdk-versions"
 tap "microsoft/git"
+tap "Microsoft/sysinternalstap"
 tap "romkatv/powerlevel10k"
 brew "azure-cli"
 brew "gh"
@@ -25,7 +26,7 @@ cask "docker"
 cask "dotnet-sdk"
 cask "claude"
 cask "claude-code"
-cask "easyfind"
+# cask "easyfind"
 cask "firefox"
 cask "gimp"
 # cask "git-credential-manager"
@@ -46,7 +47,8 @@ cask "visual-studio-code"
 # cask "visual-studio-code@insiders"
 # cask "cursor"
 cask "vlc"
+cask "zoomit"
 mas "OneDrive", id: 823766827
-mas "DemoPro", id: 1384206666
-mas "New File Menu Lite", id: 1066302071
+# mas "DemoPro", id: 1384206666
+# mas "New File Menu Lite", id: 1066302071
 mas "Folders File Manager", id: 1593644229
