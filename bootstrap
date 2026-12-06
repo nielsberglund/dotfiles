@@ -2,7 +2,7 @@
 
 
 cd ~
-# mkdir repos
+mkdir -p ~/repos
 
 REPO_URL=https://github.com/nielsberglund/dotfiles.git
 REPO_PATH="$HOME/repos/dotfiles"
@@ -42,7 +42,7 @@ if sudo -v; then
     while true; do sudo -n true; sleep 60; kill -0 "$$" || exit; done 2>/dev/null &
     success "Sudo credentials updated."
 else
-    error "Failed to obtain sudo credentials."
+    err "Failed to obtain sudo credentials."
 fi
 
 info "####### dotfiles #######"
@@ -51,10 +51,11 @@ info "Bootstrapping..."
 
 install_homebrew
 
-# write to .zprofile
-echo PATH=/opt/homebrew/bin:$PATH >> ~/.zprofile
-source ~/.zprofile
-export PATH=/opt/homebrew/bin:$PATH
+# Put Homebrew on the PATH (only add the line to .zprofile once)
+if ! grep -qs 'brew shellenv' ~/.zprofile; then
+  echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zprofile
+fi
+eval "$(/opt/homebrew/bin/brew shellenv)"
 
 
 info "Installing Git"
@@ -65,7 +66,11 @@ info "Installing Git Credential Manager"
 brew install --cask git-credential-manager
 
 info "Cloning .dotfiles repo from $REPO_URL into $REPO_PATH"
-git clone "$REPO_URL" "$REPO_PATH"
+if [ -d "$REPO_PATH/.git" ]; then
+  warn "$REPO_PATH already exists. Skipping clone."
+else
+  git clone "$REPO_URL" "$REPO_PATH"
+fi
 
 info "Change path to $REPO_PATH"
 cd "$REPO_PATH" >/dev/null

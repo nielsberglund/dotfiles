@@ -1,12 +1,16 @@
 #!/usr/bin/env bash
 
 
-. scripts/utils.sh
-. scripts/brew.sh
-. scripts/osx.sh
-. scripts/fonts.sh
-. scripts/symlinks.sh
-. scripts/clonerepos.sh
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/scripts" && pwd)"
+
+. "$SCRIPT_DIR/utils.sh"
+. "$SCRIPT_DIR/brew.sh"
+. "$SCRIPT_DIR/osx.sh"
+. "$SCRIPT_DIR/fonts.sh"
+. "$SCRIPT_DIR/symlinks.sh"
+. "$SCRIPT_DIR/vscode.sh"
+. "$SCRIPT_DIR/clonerepos.sh"
+. "$SCRIPT_DIR/oh-my-zsh.sh"
 
 cleanup() {
   info "Finishing..."
@@ -17,13 +21,7 @@ wait_input() {
 }
 
 
-info "Prompting for sudo pwd"
-if sudo -v; then
-  while true; do sudo -n true; sleep 60; kill -0 "$$" || exit; done 2>/dev/null &
-  success "Sudo credentials updated."
-else
-  error "Could not get sudo credentials."
-fi
+ensure_sudo
 
 main() {
   info "Installing ..."
@@ -58,6 +56,12 @@ main() {
   wait_input
   create_symlinks
   success "Finished creating symlinks"
+
+  info "VSCode Extensions"
+  info "################################################################################"
+  wait_input
+  install_vscode_extensions
+  success "Finished installing VSCode extensions"
 
   info "Clone Git Repos"
   info "################################################################################"

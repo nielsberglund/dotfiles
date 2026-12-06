@@ -1,9 +1,13 @@
+#!/usr/bin/env bash
+# Library: defines setup_osx. Source after utils.sh.
+
 setup_osx() {
   info "Configuring MacOS default settings"
 
   # Close any open System Preferences panes, to prevent them from overriding
   # settings we're about to change
-  osascript -e 'tell application "System Preferences" to quit'
+  osascript -e 'tell application "System Settings" to quit' 2>/dev/null
+  osascript -e 'tell application "System Preferences" to quit' 2>/dev/null
 
   # Set computer name (as done via System Preferences → Sharing)
   sudo scutil --set ComputerName "macbook-niels"
@@ -388,7 +392,7 @@ setup_osx() {
   defaults write com.apple.dock show-recents -bool false
 
   # Have the Dock show only active apps
-  #defaults write com.apple.dock static-only -bool true
+  defaults write com.apple.dock static-only -bool false
 
   # Reset Launchpad, but keep the desktop wallpaper intact
   #find "${HOME}/Library/Application Support/Dock" -name "*-*.db" -maxdepth 1 -delete
@@ -559,4 +563,6 @@ setup_osx() {
     "SystemUIServer"; do
     killall "${app}" &> /dev/null
   done
+    
+  success "Done. Note that some of these changes require a logout/restart to take effect."
 }

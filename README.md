@@ -45,15 +45,26 @@ There are two ways to install the rest of the stuff:
 Before you do either of the above you need to allow execution of the scripts. You do that in the `scripts` folder like so:
 
 ```sh
-$ chmod 755 ./*.sh
+$ chmod 755 ./*.sh ../setup.sh
 ```
+
+The scripts find the repo relative to their own location, so you can run them from any directory.
 
 If you run the individual scripts you should run them in the following order:
 
 1. `osx-standalone.sh`
 1. `fonts-standalone.sh`
-1. `brewfile-standalone2.sh`
+1. `brew-standalone2.sh`
 1. `symlinks-standalone.sh`
+1. `vscode-standalone.sh`
+
+### VS Code Extensions
+
+The extensions to install are listed in `vscode/extensions.txt`, one id per line, taken from the installed VS Code. When you add or remove extensions, refresh the list and commit it:
+
+```sh
+$ ./scripts/vscode-standalone.sh --export
+```
 
 ## Manual Installs/Settings
 

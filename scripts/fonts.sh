@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
+# Library: defines install_fonts. Source after utils.sh.
 
-. ./utils.sh
-
-cp ~/repos/dotfiles/Fonts/*.ttf ~/Library/Fonts/
-
-success "Fonts installed."
+install_fonts() {
+  mkdir -p "$HOME/Library/Fonts"
+  cp "$DOTFILES_DIR"/Fonts/*.ttf "$HOME/Library/Fonts/"
+  success "Fonts installed."
+}
