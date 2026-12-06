@@ -66,6 +66,10 @@ The extensions to install are listed in `vscode/extensions.txt`, one id per line
 $ ./scripts/vscode-standalone.sh --export
 ```
 
+### VS Code Profiles
+
+Each folder in `vscode/profiles/` holds the `settings.json` for the VS Code profile with the same name (currently `demo`, for presentations). The symlink step links it into that profile. VS Code gives every profile a random folder id, so create the profile in VS Code (**Profiles > New Profile**, named `demo`) before running the symlink step. If the profile doesn't exist yet, the step skips it with a warning.
+
 ## Manual Installs/Settings
 
 ### Hugo/GitHub Repos

@@ -1,5 +1,5 @@
 {
-    "editor.fontSize": 28,
+    "editor.fontSize": 22,
     "editor.tabSize": 2,
     "sync.gist": "5d1c68f179ef0921044de5ef1c8d8dd2",
 
@@ -39,12 +39,27 @@
     "security.workspace.trust.untrustedFiles": "open",
     "terminal.integrated.inheritEnv": false,
     "workbench.startupEditor": "none",
-    "[python]": {
-        "editor.formatOnType": true
-    },
     "editor.accessibilitySupport": "off",
     "editor.minimap.enabled": false,
-    "workbench.colorTheme": "Solarized Light",
+    "workbench.layoutControl.enabled": false,
     "git.openRepositoryInParentFolders": "never",
-    //"csharp.debug.console": "externalTerminal"
+    "workbench.colorTheme": "Solarized Light",
+    "[csharp]": {
+        "editor.formatOnType": true,
+        "editor.detectIndentation": false,
+        "editor.insertSpaces": true,
+        "editor.tabSize": 2
+    },
+    "[python]": {
+        "editor.formatOnType": true,
+        "editor.detectIndentation": false,
+        "editor.insertSpaces": true,
+        "editor.tabSize": 4
+    },
+    "mssql.connectionGroups": [
+        {
+            "name": "ROOT",
+            "id": "ROOT"
+        }
+    ]
 }

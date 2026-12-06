@@ -23,6 +23,8 @@ create_symlinks() {
   link "$DOTFILES_DIR/vscode/settings.json" "$appsupport/Code/User/settings.json"
   success "Finished VSCode settings"
 
+  link_vscode_profiles
+
   info "Git config"
   link "$DOTFILES_DIR/git/.gitconfig" "$HOME/.gitconfig"
   link "$DOTFILES_DIR/git/.gitignore_global" "$HOME/.gitignore_global"
@@ -43,4 +45,46 @@ create_symlinks() {
   info "Pandoc"
   link "$DOTFILES_DIR/pandocsrc/pandoc" "$HOME/.local/share/pandoc"
   success "Finished Pandoc"
+}
+
+# Link vscode/profiles/<name>/settings.json into the VS Code profile called
+# <name>. VS Code gives each profile a random folder id, so look it up by name
+# in storage.json. The profile must already exist (create it in VS Code first).
+link_vscode_profiles() {
+  local user_dir="$HOME/Library/Application Support/Code/User"
+  local storage="$user_dir/globalStorage/storage.json"
+  local dir name location target
+
+  for dir in "$DOTFILES_DIR"/vscode/profiles/*/; do
+    [ -f "$dir/settings.json" ] || continue
+    name=$(basename "$dir")
+    info "VSCode profile '$name'"
+
+    location=""
+    if [ -f "$storage" ]; then
+      location=$(/usr/bin/python3 - "$storage" "$name" <<'PY'
+import json, sys
+data = json.load(open(sys.argv[1]))
+for p in data.get("userDataProfiles", []):
+    if p.get("name") == sys.argv[2]:
+        print(p.get("location", ""))
+        break
+PY
+)
+    fi
+
+    if [ -z "$location" ]; then
+      warn "No VSCode profile named '$name'. Create it in VSCode, then rerun. Skipping..."
+      continue
+    fi
+
+    case "$location" in
+      file://*) target="${location#file://}" ;;
+      /*)       target="$location" ;;
+      *)        target="$user_dir/profiles/$location" ;;
+    esac
+
+    link "${dir%/}/settings.json" "$target/settings.json"
+    success "Finished VSCode profile '$name'"
+  done
 }
