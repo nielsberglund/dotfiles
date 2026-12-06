@@ -27,6 +27,9 @@
     "editor.fontFamily": "MesloLGS NF",
 
     // @sync os=mac
+    "terminal.external.osxExec": "Rex.app",
+
+    // @sync os=mac
     "terminal.integrated.fontFamily": "MesloLGS NF",
     // @sync os=mac
     "terminal.integrated.defaultProfile.osx": "zsh",
