@@ -24,6 +24,12 @@ STEPS="brew fonts osx symlinks vscode repos"
 if [ ! -t 0 ] && [ -z "$SUDO_ASKPASS" ]; then
   export SUDO_ASKPASS="$SCRIPT_DIR/askpass.sh"
 fi
+# sudo only uses SUDO_ASKPASS when given -A (tested on macOS: without a terminal
+# it fails instead), so the scripts' own sudo calls get -A here. Homebrew adds
+# -A itself whenever SUDO_ASKPASS is set.
+if [ -n "$SUDO_ASKPASS" ]; then
+  sudo() { command sudo -A "$@"; }
+fi
 
 # Homebrew may not be on PATH yet in a fresh shell.
 if ! command -v brew &> /dev/null && [ -x /opt/homebrew/bin/brew ]; then
