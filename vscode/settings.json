@@ -39,13 +39,30 @@
     "security.workspace.trust.untrustedFiles": "open",
     "terminal.integrated.inheritEnv": false,
     "workbench.startupEditor": "none",
-    "[python]": {
-        "editor.formatOnType": true
-    },
+    
     "editor.accessibilitySupport": "off",
-    "editor.minimap.enabled": false,
     "python.defaultInterpreterPath": "/opt/homebrew/Caskroom/miniforge/base/bin/python",
     "workbench.layoutControl.enabled": false,
     "window.newWindowProfile": "Default",
-    "git.openRepositoryInParentFolders": "never"
+    "git.openRepositoryInParentFolders": "never",
+    "workbench.colorTheme": "Solarized Light",
+    "[csharp]": {
+        "editor.formatOnType": true,
+        "editor.detectIndentation": false,
+        "editor.insertSpaces": true,
+        "editor.tabSize": 2
+    },
+    "[python]": {
+        "editor.formatOnType": true,
+        "editor.detectIndentation": false,
+        "editor.insertSpaces": true,
+        "editor.tabSize": 4
+    },
+    "mssql.connectionGroups": [
+        {
+            "name": "ROOT",
+            "id": "ROOT"
+        }
+    ],
+    "editor.minimap.enabled": false
 }

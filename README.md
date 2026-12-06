@@ -55,17 +55,6 @@ If you run the individual scripts you should run them in the following order:
 1. `brewfile-standalone2.sh`
 1. `symlinks-standalone.sh`
 
-#### Misc.
-
-The brewfile  installs among other things libpq (client tools for PostgreSQL). To add pqsql to the path you need to add the following to your .zshrc file:
-
-```sh
-echo 'export PATH="/opt/homebrew/opt/libpq/bin:$PATH"' >> ~/.zshrc'
-```
-**Code Snippet 4:** *Add libpq to Path*
-
-You may have to uncheck the `Dock > Show recent applications in Dock` setting in System Preferences.
-
 ## Manual Installs/Settings
 
 ### Hugo/GitHub Repos

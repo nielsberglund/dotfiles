@@ -29,3 +29,4 @@ unset __conda_setup
 export PATH="/opt/homebrew/opt/openjdk/bin:$PATH"
 
 export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
