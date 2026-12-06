@@ -5,6 +5,8 @@
 #
 #   ./backup.sh          ask before committing
 #   ./backup.sh --yes    commit and push without asking
+#   ./backup.sh --no-commit   leave the changes uncommitted (the dotfiles-backup
+#                             skill reviews them with you, then commits)
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/scripts" && pwd)"
 
@@ -14,7 +16,14 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/scripts" && pwd)"
 . "$SCRIPT_DIR/backup.sh"
 
 ASSUME_YES=no
-[ "$1" = "--yes" ] || [ "$1" = "-y" ] && ASSUME_YES=yes
+COMMIT=yes
+for arg in "$@"; do
+  case "$arg" in
+    --yes|-y) ASSUME_YES=yes ;;
+    --no-commit) COMMIT=no ;;
+    *) err "Unknown option: $arg"; exit 2 ;;
+  esac
+done
 
 step() {
   echo
@@ -51,8 +60,13 @@ main() {
   step "Git repos"
   backup_repos
 
-  step "Commit and push dotfiles"
-  commit_and_push "$ASSUME_YES"
+  if [ "$COMMIT" = yes ]; then
+    step "Commit and push dotfiles"
+    commit_and_push "$ASSUME_YES"
+  else
+    step "Changes left uncommitted (--no-commit)"
+    git -C "$DOTFILES_DIR" status --short
+  fi
 
   echo
   if [ ${#BACKUP_WARNINGS[@]} -eq 0 ]; then

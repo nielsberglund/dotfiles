@@ -10,6 +10,11 @@ for the user-facing steps.
 - `setup.sh`: sources `scripts/*.sh` libraries and runs each step (brew, fonts, macOS defaults, symlinks, VS Code, clone repos) with a pause between them.
 - `backup.sh`: sources `scripts/backup.sh`; copies settings into the repo, refreshes lists, then commits and pushes.
 - `scripts/<x>.sh` are libraries (functions only, source after `utils.sh`); `scripts/<x>-standalone.sh` run one step on its own.
+- `scripts/step.sh <step>`: runs one setup step (brew fonts osx symlinks vscode repos) with no prompts; used by the
+  setup skill. Without a terminal it sets `SUDO_ASKPASS=scripts/askpass.sh`, a macOS password dialog, so `sudo`
+  (including Homebrew's) works from Claude Code. Never ask for or handle the password yourself.
+- `.claude/skills/dotfiles-backup` and `dotfiles-setup`: the skills for backing up before a reformat
+  (`./backup.sh --no-commit`, review, then commit) and setting up a fresh Mac after `bootstrap`, which installs Claude Code.
 - `scripts/utils.sh`: `DOTFILES_DIR`, `info`/`success`/`warn`/`err`, `link` (replaces the target with a symlink, creating parents).
 
 ## The lists in `scripts/symlinks.sh` drive both setup and backup

@@ -65,6 +65,11 @@ brew install git
 info "Installing Git Credential Manager"
 brew install --cask git-credential-manager
 
+# Claude Code runs the rest of the setup (the dotfiles-setup skill in this repo),
+# so it is installed here rather than waiting for the Brewfile.
+info "Installing Claude Code"
+brew install --cask claude-code
+
 info "Cloning .dotfiles repo from $REPO_URL into $REPO_PATH"
 if [ -d "$REPO_PATH/.git" ]; then
   warn "$REPO_PATH already exists. Skipping clone."
@@ -76,5 +81,12 @@ info "Change path to $REPO_PATH"
 cd "$REPO_PATH" >/dev/null
 
 # ./setup.sh
+
+success "Bootstrap finished. Next:"
+printf '    %s\n' \
+  "1. Sign in to the App Store (the Brewfile installs App Store apps)." \
+  "2. cd $REPO_PATH && claude    (sign in to Claude Code the first time)" \
+  "3. Ask Claude to run the dotfiles setup, or type /dotfiles-setup" \
+  "   (or run ./setup.sh yourself)"
 
 

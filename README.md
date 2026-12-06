@@ -3,7 +3,9 @@ Repo for setup scripts, settings, etc.
 
 ## Before Reformatting
 
-Run the backup script from the repo root:
+In Claude Code, from the repo root, ask Claude to back up your settings (or type `/dotfiles-backup`). It runs the backup script, goes through the changes and warnings with you, and commits and pushes when you say so.
+
+Or run the backup script yourself from the repo root:
 
 ```sh
 $ ./backup.sh          # asks before committing
@@ -56,6 +58,16 @@ git clone https://github.com/nielsberglund/credrepo.git
 **Code Snippet 3:** *Clone Private Repo for GCM*
 
 You run the code from the `repos` directory. When you have done that you can continue with the installation.
+
+### Installation of the Rest with Claude Code
+
+`bootstrap` also installs Claude Code. Sign in to the App Store, then:
+
+```sh
+$ cd ~/repos/dotfiles && claude
+```
+
+Ask Claude to run the dotfiles setup (or type `/dotfiles-setup`). It runs the steps one at a time with `scripts/step.sh` and reports on each. When a step needs administrator access, a macOS dialog asks for your password; it goes straight to `sudo`, not to Claude.
 
 ### Installation of the Rest
 
