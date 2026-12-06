@@ -40,6 +40,9 @@ Add a managed file or setting by adding a line to one list; setup and backup bot
 - `gitrepos/<name>.list` clones into `~/repos/<name>/`; `root.list` clones into `~/repos/`.
   Only `*.list` files are cloned; the `*.txt` files there are repo lists the scripts ignore (rename one to
   `.list` to have it cloned).
+- `claude/memory/`: Claude Code's memory for sessions started in `~/.config/rex`, linked into
+  `~/.claude/projects/<slug>/memory`, so memory written there lands in this public repo. Keep anything private
+  out of it, or add the file to `.gitignore` as `reformat-open-items.md` is.
 - `mac-workflows/*.workflow`: Finder Quick Actions copied to `~/Library/Services`.
 - `ads/` (Azure Data Studio) is retired, kept for reference only. iTerm2 was replaced by Rex and removed;
   its old preferences are in git history.

@@ -5,6 +5,8 @@
 # Files and folders that are symlinked: "<path in repo>|<live path>"
 dotfile_links() {
   local as="$HOME/Library/Application Support"
+  # Claude Code keeps memory per starting folder, named after its path.
+  local claude_rex="$HOME/.claude/projects/$(echo "$HOME/.config/rex" | tr '/.' '--')"
   cat <<EOF
 vscode/settings.json|$as/Code/User/settings.json
 git/.gitconfig|$HOME/.gitconfig
@@ -14,6 +16,7 @@ zsh/.p10k.zsh|$HOME/.p10k.zsh
 sublime/sublimetext/Packages/User|$as/Sublime Text/Packages/User
 pandocsrc/pandoc|$HOME/.local/share/pandoc
 rex/init.lua|$HOME/.config/rex/init.lua
+claude/memory|$claude_rex/memory
 EOF
 }
 

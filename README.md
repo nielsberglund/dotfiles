@@ -120,6 +120,10 @@ Rex keeps its layout (sidebar on the left, vertical tabs) and its light and dark
 
 The settings of the Folders file manager (sorting, columns, hidden files, sidebar, toolbar, "Open with" apps and terminal) are kept in `folders/com.minttype.folders.plist`, the same way as the Rex settings above. Folders is an App Store app and sandboxed, so open it once and quit it before the symlink step, or that step skips it with a warning. Favorites and folder-access grants aren't kept: they're tied to this Mac, so add them again in Folders.
 
+### Claude Code Memory
+
+`claude/memory/` holds Claude Code's memory for sessions started in `~/.config/rex`, linked into `~/.claude/projects/` by the symlink step, so it stays current and comes back after a reformat. The repo is public: `reformat-open-items.md` is in `.gitignore` and stays on the Mac.
+
 ## Manual Installs/Settings
 
 ### Hugo/GitHub Repos

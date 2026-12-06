@@ -1,0 +1,5 @@
+- [Git commit/push workflow](git-commit-push-workflow.md) — dotfiles: commit on main only after the user reviews; they answer "commit and push"
+- [Rex setup](rex-setup.md) — user's Rex decisions (cmd+k clears, presentation toggle, backed-up keys, Rex as VS Code/Folders terminal)
+- [Mac tools](mac-tools.md) — Rex, Folders, VS Code, Sublime; reformat plan via bootstrap + dotfiles skills, sudo via password dialog
+- [Reformat open items](reformat-open-items.md) — repos with uncommitted work/stashes flagged by the 2026-12-06 backup rehearsal
+- [Check before quitting apps](check-before-quitting-apps.md) — check what's running in an app before uninstalling or quitting it
