@@ -15,7 +15,7 @@ $ ./backup.sh --yes    # commits and pushes without asking
 It:
 
 * Copies any settings file that is no longer symlinked into the repo, and links it again.
-* Exports the iTerm2 and Office preferences.
+* Exports the Office preferences and the selected Rex settings.
 * Saves every VS Code profile's settings, and refreshes `vscode/extensions.txt`.
 * Adds installed Homebrew/App Store packages missing from the `Brewfile`. Commented-out entries are left alone.
 * Copies the Finder Quick Actions in `~/Library/Services` to `mac-workflows/`.

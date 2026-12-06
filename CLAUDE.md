@@ -39,7 +39,8 @@ Add a managed file or setting by adding a line to one list; setup and backup bot
   Only `*.list` files are cloned; the `*.txt` files there are repo lists the scripts ignore (rename one to
   `.list` to have it cloned).
 - `mac-workflows/*.workflow`: Finder Quick Actions copied to `~/Library/Services`.
-- `ads/` (Azure Data Studio) is retired, kept for reference only.
+- `ads/` (Azure Data Studio) and `iterm2/` (replaced by Rex) are retired, kept for reference only; neither is
+  backed up or restored.
 
 ## Rex (terminal; replaced iTerm2)
 

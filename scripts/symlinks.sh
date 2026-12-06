@@ -23,7 +23,6 @@ EOF
 # changes silently stop reaching the repo.
 dotfile_plists() {
   cat <<EOF
-iterm2/com.googlecode.iterm2.plist|com.googlecode.iterm2
 office/com.microsoft.office.plist|com.microsoft.office
 office/com.microsoft.shared.plist|com.microsoft.shared
 EOF

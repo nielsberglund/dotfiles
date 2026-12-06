@@ -31,7 +31,7 @@ tell the user in a line or two how it went, and fix or report failures before mo
    list the failures at the end and offer to retry them with `brew install --cask <name>`.
 2. `fonts`: copies `Fonts/*.ttf` into `~/Library/Fonts`.
 3. `osx`: macOS defaults. Asks for the password once.
-4. `symlinks`: links the dotfiles, imports iTerm2/Office preferences, restores the selected Rex
+4. `symlinks`: links the dotfiles, imports Office preferences, restores the selected Rex
    preference keys, links VS Code profiles, installs Quick Actions. A VS Code profile that doesn't exist yet is
    skipped with a warning: tell the user to create it in VS Code (**Profiles > New Profile**, e.g. `demo`)
    and rerun this step.

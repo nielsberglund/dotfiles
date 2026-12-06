@@ -21,7 +21,7 @@ and pushes. See CLAUDE.md for what the repo manages.
    - `Brewfile`: lines under a new `# Added by backup.sh on <date>` heading. Point out any that look like a
      renamed duplicate of an existing entry (the script warns about this), and anything that looks
      machine-specific or temporary. Ask before removing anything.
-   - New files under `gitrepos/`, `vscode/profiles/`, `mac-workflows/`, `rex/`, `iterm2/`, `office/`.
+   - New files under `gitrepos/`, `vscode/profiles/`, `mac-workflows/`, `rex/`, `office/`.
    - Anything that looks like a secret (tokens, keys, `.env`, credentials). Never commit those; flag them.
 
 3. **Report the warnings.** The script ends with "Backup finished with N warning(s)" and a list: repos with
