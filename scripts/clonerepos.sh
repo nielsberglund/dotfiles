@@ -1,18 +1,24 @@
 #!/usr/bin/env bash
 # Library: defines clone_repos. Source after utils.sh.
 #
-# Every gitrepos/<name>.list file is cloned into ~/repos/<name>/.
+# Every gitrepos/<name>.list file is cloned into ~/repos/<name>/, except
+# gitrepos/root.list, which is cloned straight into ~/repos/.
 # Lines starting with # and blank lines are skipped.
 
 clone_repos() {
   local repo_root="$HOME/repos"
-  local file folder repo
+  local file folder dest repo
 
   for file in "$DOTFILES_DIR"/gitrepos/*.list; do
     [ -f "$file" ] || continue
     folder=$(basename "$file" .list)
-    info "Making folder $folder and cloning repositories..."
-    mkdir -p "$repo_root/$folder"
+    if [ "$folder" = "root" ]; then
+      dest="$repo_root"
+    else
+      dest="$repo_root/$folder"
+    fi
+    info "Making folder $dest and cloning repositories..."
+    mkdir -p "$dest"
 
     while IFS= read -r repo || [ -n "$repo" ]; do
       repo="${repo%%$'\r'}"
@@ -20,13 +26,13 @@ clone_repos() {
 
       local name
       name=$(basename "$repo" .git)
-      if [ -d "$repo_root/$folder/$name" ]; then
+      if [ -d "$dest/$name" ]; then
         warn "Repo: $repo already exists. Skipping..."
         continue
       fi
 
       info "About to clone $repo"
-      if git -C "$repo_root/$folder" clone "$repo" &> /dev/null; then
+      if git -C "$dest" clone "$repo" &> /dev/null; then
         success "Cloned $repo"
       else
         err "Failed to clone $repo"

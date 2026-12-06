@@ -1,6 +1,28 @@
 # dotfiles
 Repo for setup scripts, settings, etc.
 
+## Before Reformatting
+
+Run the backup script from the repo root:
+
+```sh
+$ ./backup.sh          # asks before committing
+$ ./backup.sh --yes    # commits and pushes without asking
+```
+
+It:
+
+* Copies any settings file that is no longer symlinked into the repo, and links it again.
+* Exports the iTerm2 and Office preferences.
+* Saves every VS Code profile's settings, and refreshes `vscode/extensions.txt`.
+* Adds installed Homebrew/App Store packages missing from the `Brewfile`. Commented-out entries are left alone.
+* Copies the Finder Quick Actions in `~/Library/Services` to `mac-workflows/`.
+* Adds repos in `~/repos` that are missing from `gitrepos/*.list`. Repos directly in `~/repos` go in `gitrepos/root.list`.
+* Warns about repos with uncommitted changes, stashes or unpushed commits.
+* Commits and pushes the dotfiles repo.
+
+Deal with every warning it prints at the end before you reformat. SSH keys and documents are not covered.
+
 ## Installation
 
 You first need to install XCode command line tools from your shell:
@@ -69,6 +91,16 @@ $ ./scripts/vscode-standalone.sh --export
 ### VS Code Profiles
 
 Each folder in `vscode/profiles/` holds the `settings.json` for the VS Code profile with the same name (currently `demo`, for presentations). The symlink step links it into that profile. VS Code gives every profile a random folder id, so create the profile in VS Code (**Profiles > New Profile**, named `demo`) before running the symlink step. If the profile doesn't exist yet, the step skips it with a warning.
+
+### Rex
+
+`rex/init.lua` is the Rex config, linked to `~/.config/rex/init.lua` by the symlink step. It binds cmd+k to clear the terminal (the session picker is on shift+cmd+k) and adds the display modes that replace the iTerm2 `Default` and `demo` profiles:
+
+* alt+cmd+p switches between them.
+* alt+cmd+- sets Normal Mode (18pt).
+* alt+cmd+= sets Presentation Mode (26pt).
+
+After editing it, choose **Reload Config** in Rex. Rex's app preferences (`com.superlogical.rex`) aren't backed up: they hold window positions, session state and the server list rather than settings worth restoring.
 
 ## Manual Installs/Settings
 

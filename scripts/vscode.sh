@@ -31,6 +31,12 @@ install_vscode_extensions() {
 }
 
 export_vscode_extensions() {
-  code --list-extensions > "$VSCODE_EXTENSIONS_FILE"
-  success "Wrote $(wc -l < "$VSCODE_EXTENSIONS_FILE" | tr -d ' ') extensions to $VSCODE_EXTENSIONS_FILE"
+  local list
+  list=$(code --list-extensions 2>/dev/null)
+  if [ -z "$list" ]; then
+    err "VSCode reported no extensions; keeping the existing $VSCODE_EXTENSIONS_FILE."
+    return 1
+  fi
+  echo "$list" > "$VSCODE_EXTENSIONS_FILE"
+  success "Wrote $(grep -c . "$VSCODE_EXTENSIONS_FILE") extensions to $VSCODE_EXTENSIONS_FILE"
 }
