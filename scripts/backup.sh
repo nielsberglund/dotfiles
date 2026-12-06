@@ -50,6 +50,15 @@ backup_plists() {
       warn "No preferences for $domain on this Mac, skipping"
     fi
   done < <(dotfile_plists)
+
+  local keys
+  while IFS='|' read -r rel domain keys; do
+    if pref_keys save "$DOTFILES_DIR/$rel" "$domain" "$keys"; then
+      success "Exported selected preferences: $domain"
+    else
+      warn "No preferences for $domain on this Mac, skipping"
+    fi
+  done < <(dotfile_pref_keys)
 }
 
 # Every VS Code profile, including new ones, ends up in vscode/profiles/<name>/.

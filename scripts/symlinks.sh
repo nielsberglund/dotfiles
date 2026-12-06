@@ -29,6 +29,39 @@ office/com.microsoft.shared.plist|com.microsoft.shared
 EOF
 }
 
+# Selected keys of an app's preferences: "<path in repo>|<defaults domain>|<keys>"
+# For apps whose domain is mostly per-machine state (window positions, session
+# history), only the listed keys are saved and restored; the rest is left alone.
+dotfile_pref_keys() {
+  cat <<EOF
+rex/com.superlogical.rex.plist|com.superlogical.rex|Workspace.sidebarPosition Workspace.sidebarCollapsed Workspace.tabStyle Workspace.tabBarEdge
+EOF
+}
+
+# Copy the listed keys of a domain into a repo plist (save), or merge the repo
+# plist's keys into the domain (restore). Usage: pref_keys save|restore <file> <domain> <keys>
+pref_keys() {
+  local mode="$1" file="$2" domain="$3" keys="$4" live
+  live=$(mktemp)
+  defaults export "$domain" "$live" 2> /dev/null || rm -f "$live"
+  /usr/bin/python3 - "$mode" "$file" "$live" $keys <<'PY' || { rm -f "$live"; return 1; }
+import os, plistlib, sys
+mode, repo, live, keys = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4:]
+current = plistlib.load(open(live, "rb")) if os.path.exists(live) else {}
+if mode == "save":
+    picked = {k: current[k] for k in keys if k in current}
+    if not picked:
+        sys.exit(1)
+    os.makedirs(os.path.dirname(repo), exist_ok=True)
+    plistlib.dump(picked, open(repo, "wb"), sort_keys=True)
+else:
+    current.update(plistlib.load(open(repo, "rb")))
+    plistlib.dump(current, open(live, "wb"))
+PY
+  [ "$mode" = "restore" ] && defaults import "$domain" "$live"
+  rm -f "$live"
+}
+
 create_symlinks() {
   local rel live domain
 
@@ -46,6 +79,14 @@ create_symlinks() {
       defaults import "$domain" "$DOTFILES_DIR/$rel"
     fi
   done < <(dotfile_plists)
+
+  local keys
+  while IFS='|' read -r rel domain keys; do
+    if [ -f "$DOTFILES_DIR/$rel" ]; then
+      info "Restoring selected preferences for $domain"
+      pref_keys restore "$DOTFILES_DIR/$rel" "$domain" "$keys"
+    fi
+  done < <(dotfile_pref_keys)
   success "Finished app preferences"
 
   link_vscode_profiles
