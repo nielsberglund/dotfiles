@@ -12,7 +12,7 @@ brew "git"
 brew "hugo"
 brew "mas"
 brew "node"
-brew "python@3.14"
+brew "python@3.15"
 # brew "openjdk"
 # brew "maven"
 brew "pandoc"
@@ -22,7 +22,7 @@ cask "alt-tab"
 # cask "azure-data-studio"
 cask "citrix-workspace"
 cask "cleanmymac"
-cask "docker"
+cask "docker-desktop"
 cask "dotnet-sdk"
 cask "claude"
 cask "claude-code"
@@ -51,3 +51,10 @@ mas "OneDrive", id: 823766827
 # mas "DemoPro", id: 1384206666
 # mas "New File Menu Lite", id: 1066302071
 mas "Folders File Manager", id: 1593644229
+
+# Added by backup.sh on 2026-12-06
+tap "microsoft/foundrylocal", trusted: true
+brew "microsoft/foundrylocal/foundrylocal"
+cask "font-nunito"
+mas "PIA VPN", id: 955626407
+npm "@github/copilot"
