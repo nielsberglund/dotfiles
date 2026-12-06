@@ -28,24 +28,31 @@ office/com.microsoft.shared.plist|com.microsoft.shared
 EOF
 }
 
-# Selected keys of an app's preferences: "<path in repo>|<defaults domain>|<keys>"
-# For apps whose domain is mostly per-machine state (window positions, session
-# history), only the listed keys are saved and restored; the rest is left alone.
+# Selected keys of an app's preferences:
+#   "<path in repo>|<defaults domain>|<comma-separated keys>[|sandboxed]"
+# For apps whose domain is mostly per-machine state (window positions, history,
+# folder-access grants), only the listed keys are saved and restored; the rest
+# is left alone. Mark App Store (sandboxed) apps "sandboxed": their preferences
+# live in ~/Library/Containers/<domain>, which only exists once the app has been
+# opened, so restoring is skipped with a warning until then.
 dotfile_pref_keys() {
   cat <<EOF
-rex/com.superlogical.rex.plist|com.superlogical.rex|Workspace.sidebarPosition Workspace.sidebarCollapsed Workspace.tabStyle Workspace.tabBarEdge Workspace.lightThemeID Workspace.darkThemeID
+rex/com.superlogical.rex.plist|com.superlogical.rex|Workspace.sidebarPosition,Workspace.sidebarCollapsed,Workspace.tabStyle,Workspace.tabBarEdge,Workspace.lightThemeID,Workspace.darkThemeID
+folders/com.minttype.folders.plist|com.minttype.folders|containersInICloud,dateStyle,fontSize,openWithApps,pathBarPosition,relativeDate,reorderFavorites,showExtension,showHiddenDirs,showHiddenFiles,showSidebar,showTags,sortOrder,sortOrderArchive,sorting,sortingArchive,tableSettings,terminalAppPath,treeOrderByType2,NSToolbar Configuration MainToolbar|sandboxed
 EOF
 }
 
 # Copy the listed keys of a domain into a repo plist (save), or merge the repo
-# plist's keys into the domain (restore). Usage: pref_keys save|restore <file> <domain> <keys>
+# plist's keys into the domain (restore).
+# Usage: pref_keys save|restore <file> <domain> <comma-separated keys>
 pref_keys() {
   local mode="$1" file="$2" domain="$3" keys="$4" live
   live=$(mktemp)
   defaults export "$domain" "$live" 2> /dev/null || rm -f "$live"
-  /usr/bin/python3 - "$mode" "$file" "$live" $keys <<'PY' || { rm -f "$live"; return 1; }
+  /usr/bin/python3 - "$mode" "$file" "$live" "$keys" <<'PY' || { rm -f "$live"; return 1; }
 import os, plistlib, sys
-mode, repo, live, keys = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4:]
+mode, repo, live = sys.argv[1], sys.argv[2], sys.argv[3]
+keys = [k.strip() for k in sys.argv[4].split(",") if k.strip()]
 current = plistlib.load(open(live, "rb")) if os.path.exists(live) else {}
 if mode == "save":
     picked = {k: current[k] for k in keys if k in current}
@@ -79,12 +86,15 @@ create_symlinks() {
     fi
   done < <(dotfile_plists)
 
-  local keys
-  while IFS='|' read -r rel domain keys; do
-    if [ -f "$DOTFILES_DIR/$rel" ]; then
-      info "Restoring selected preferences for $domain"
-      pref_keys restore "$DOTFILES_DIR/$rel" "$domain" "$keys"
+  local keys flags
+  while IFS='|' read -r rel domain keys flags; do
+    [ -f "$DOTFILES_DIR/$rel" ] || continue
+    if [ "$flags" = sandboxed ] && [ ! -d "$HOME/Library/Containers/$domain" ]; then
+      warn "$domain: open the app once and quit it, then rerun this step. Skipping..."
+      continue
     fi
+    info "Restoring selected preferences for $domain (quit the app first)"
+    pref_keys restore "$DOTFILES_DIR/$rel" "$domain" "$keys"
   done < <(dotfile_pref_keys)
   success "Finished app preferences"
 

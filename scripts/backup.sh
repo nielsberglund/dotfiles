@@ -51,8 +51,8 @@ backup_plists() {
     fi
   done < <(dotfile_plists)
 
-  local keys
-  while IFS='|' read -r rel domain keys; do
+  local keys flags
+  while IFS='|' read -r rel domain keys flags; do
     if pref_keys save "$DOTFILES_DIR/$rel" "$domain" "$keys"; then
       success "Exported selected preferences: $domain"
     else

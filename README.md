@@ -116,6 +116,10 @@ After editing it, choose **Reload Config** in Rex.
 
 Rex keeps its layout (sidebar on the left, vertical tabs) and its light and dark themes in its app preferences, `com.superlogical.rex`, not in `init.lua`. That domain is mostly window positions, session state and the server list, so only the keys listed in `dotfile_pref_keys` in `scripts/symlinks.sh` are kept, in `rex/com.superlogical.rex.plist`. `backup.sh` saves them and the symlink step merges them back. To track another Rex setting, add its key to that list.
 
+### Folders
+
+The settings of the Folders file manager (sorting, columns, hidden files, sidebar, toolbar, "Open with" apps and terminal) are kept in `folders/com.minttype.folders.plist`, the same way as the Rex settings above. Folders is an App Store app and sandboxed, so open it once and quit it before the symlink step, or that step skips it with a warning. Favorites and folder-access grants aren't kept: they're tied to this Mac, so add them again in Folders.
+
 ## Manual Installs/Settings
 
 ### Hugo/GitHub Repos

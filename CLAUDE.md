@@ -26,9 +26,11 @@ Add a managed file or setting by adding a line to one list; setup and backup bot
 - `dotfile_links`: `"<repo path>|<live path>"`, symlinked. Backup copies a live file back in if it is no longer a link.
 - `dotfile_plists`: `"<repo path>|<defaults domain>"`, whole domain via `defaults export`/`import`.
   Never symlink a `.plist`: cfprefsd replaces the link with a real file and changes stop reaching the repo.
-- `dotfile_pref_keys`: `"<repo path>|<domain>|<space-separated keys>"`, only those keys, via `pref_keys save|restore`.
-  Restore merges into the live domain and leaves other keys alone. Use this for apps whose domain is mostly
-  per-machine state (Rex).
+- `dotfile_pref_keys`: `"<repo path>|<domain>|<comma-separated keys>[|sandboxed]"`, only those keys, via
+  `pref_keys save|restore`. Restore merges into the live domain and leaves other keys alone. Use this for apps whose
+  domain is mostly per-machine state (Rex, Folders). `defaults` reaches a sandboxed app's container preferences,
+  but only once the container exists (the app has been opened), hence the `sandboxed` flag, which makes setup
+  skip with a warning until then. Keys may contain spaces, not commas.
 
 ## Other managed pieces
 

@@ -31,8 +31,12 @@ tell the user in a line or two how it went, and fix or report failures before mo
    list the failures at the end and offer to retry them with `brew install --cask <name>`.
 2. `fonts`: copies `Fonts/*.ttf` into `~/Library/Fonts`.
 3. `osx`: macOS defaults. Asks for the password once.
-4. `symlinks`: links the dotfiles, imports Office preferences, restores the selected Rex
-   preference keys, links VS Code profiles, installs Quick Actions. A VS Code profile that doesn't exist yet is
+4. `symlinks`: links the dotfiles, imports Office preferences, restores the selected Rex and Folders
+   preference keys, links VS Code profiles, installs Quick Actions. Before running it, open Folders once
+   (`open -a Folders`), let the user grant it any access it asks for, then quit it
+   (`osascript -e 'quit app "Folders"'`): it's sandboxed, so its preferences only have somewhere to go once it
+   has run, and it must be closed while they're restored. If the
+   step warns that `com.minttype.folders` was skipped, do this and rerun it. A VS Code profile that doesn't exist yet is
    skipped with a warning: tell the user to create it in VS Code (**Profiles > New Profile**, e.g. `demo`)
    and rerun this step.
 5. `vscode`: installs the extensions in `vscode/extensions.txt`. Needs `code` on PATH (installed by the brew step).
