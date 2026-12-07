@@ -61,7 +61,7 @@ You run the code from the `repos` directory. When you have done that you can con
 
 ### Installation of the Rest with Claude Code
 
-`bootstrap` also installs Claude Code. Sign in to the App Store, then:
+`bootstrap` also installs Claude Code. Sign in to the App Store, and give Terminal **Full Disk Access** (**System Settings > Privacy & Security > Full Disk Access**), then quit and reopen Terminal. Without it, the setup can't write the preferences of sandboxed apps such as TextEdit and Folders. Then:
 
 ```sh
 $ cd ~/repos/dotfiles && claude
@@ -83,6 +83,8 @@ $ chmod 755 ./*.sh ../setup.sh
 ```
 
 The scripts find the repo relative to their own location, so you can run them from any directory.
+
+Either way, the terminal you run them from needs **Full Disk Access** (see above), or the TextEdit and Folders preferences fail with "Could not write domain".
 
 If you run the individual scripts you should run them in the following order:
 

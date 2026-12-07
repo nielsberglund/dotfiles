@@ -17,6 +17,14 @@ Confirm with the user, in one message, before running anything:
   sends it straight to `sudo`; never ask for the password in the chat, and never pass it on a command line.
 - The macOS defaults step changes system settings and restarts Finder and the Dock.
 
+Then check that the terminal running this session has **Full Disk Access**: `ls ~/Library/Safari > /dev/null`
+fails with "Operation not permitted" without it. It's needed to write the preferences of sandboxed apps
+(TextEdit in the `osx` step, Folders in `symlinks`); without it they fail with "Could not write domain".
+If it's missing, open the settings page with
+`open "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles"`, ask the user to turn it on
+for their terminal app (Terminal on a fresh Mac), quit and reopen it, and resume with
+`cd ~/repos/dotfiles && claude --continue`. Stop there: nothing else works until the terminal restarts.
+
 Then sign in to GitHub through Git Credential Manager, so private repos can be cloned later. Run
 `git clone https://github.com/nielsberglund/credrepo.git` in `~/repos` and tell the user a browser
 window will ask them to sign in. If it is already cloned, skip this.
