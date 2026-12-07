@@ -57,4 +57,4 @@ tap "microsoft/foundrylocal", trusted: true
 brew "microsoft/foundrylocal/foundrylocal"
 cask "font-nunito"
 mas "PIA VPN", id: 955626407
-npm "@github/copilot"
+# npm "@github/copilot"
