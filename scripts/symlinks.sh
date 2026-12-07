@@ -48,8 +48,30 @@ EOF
 # Copy the listed keys of a domain into a repo plist (save), or merge the repo
 # plist's keys into the domain (restore).
 # Usage: pref_keys save|restore <file> <domain> <comma-separated keys>
+#
+# Restore writes one key at a time with `defaults write`, passing each value as
+# a property-list fragment so dicts, arrays and data survive. `defaults import`
+# can't be used: for a sandboxed app's domain it exits 0 but writes nothing
+# (tested on macOS 27, by domain name and by container path alike).
 pref_keys() {
-  local mode="$1" file="$2" domain="$3" keys="$4" live
+  local mode="$1" file="$2" domain="$3" keys="$4" live key value rc=0
+  if [ "$mode" = "restore" ]; then
+    while IFS= read -r -d '' key && IFS= read -r -d '' value; do
+      defaults write "$domain" "$key" "$value" || rc=1
+    done < <(/usr/bin/python3 - "$file" "$keys" <<'PY'
+import plistlib, sys
+repo = plistlib.load(open(sys.argv[1], "rb"))
+keys = [k.strip() for k in sys.argv[2].split(",") if k.strip()]
+for k in keys:
+    if k not in repo:
+        continue
+    doc = plistlib.dumps(repo[k], fmt=plistlib.FMT_XML).decode()
+    fragment = doc.split('<plist version="1.0">', 1)[1].rsplit("</plist>", 1)[0].strip()
+    sys.stdout.write(k + "\0" + fragment + "\0")
+PY
+    )
+    return $rc
+  fi
   live=$(mktemp)
   defaults export "$domain" "$live" 2> /dev/null || rm -f "$live"
   /usr/bin/python3 - "$mode" "$file" "$live" "$keys" <<'PY' || { rm -f "$live"; return 1; }
@@ -63,11 +85,7 @@ if mode == "save":
         sys.exit(1)
     os.makedirs(os.path.dirname(repo), exist_ok=True)
     plistlib.dump(picked, open(repo, "wb"), sort_keys=True)
-else:
-    current.update(plistlib.load(open(repo, "rb")))
-    plistlib.dump(current, open(live, "wb"))
 PY
-  [ "$mode" = "restore" ] && defaults import "$domain" "$live"
   rm -f "$live"
 }
 

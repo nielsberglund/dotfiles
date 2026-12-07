@@ -31,7 +31,9 @@ Add a managed file or setting by adding a line to one list; setup and backup bot
   `pref_keys save|restore`. Restore merges into the live domain and leaves other keys alone. Use this for apps whose
   domain is mostly per-machine state (Rex, Folders). `defaults` reaches a sandboxed app's container preferences,
   but only once the container exists (the app has been opened), hence the `sandboxed` flag, which makes setup
-  skip with a warning until then. Keys may contain spaces, not commas.
+  skip with a warning until then. Keys may contain spaces, not commas. Restore writes each key with
+  `defaults write`: `defaults import` exits 0 but writes nothing to a sandboxed app's domain. The app must be
+  quit while restoring, or it writes its own values back over them.
 
 ## Other managed pieces
 
