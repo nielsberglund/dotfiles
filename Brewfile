@@ -4,9 +4,9 @@
 # tap "homebrew/services"
 tap "isen-ng/dotnet-sdk-versions"
 tap "microsoft/git"
-tap "Microsoft/sysinternalstap"
+tap "Microsoft/sysinternalstap", trusted: true
 tap "romkatv/powerlevel10k"
-brew "azure-cli"
+cask "azure-cli"
 brew "gh"
 brew "git"
 brew "hugo"
